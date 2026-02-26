@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+{% block title %}地点简介与选择{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title mt-lg">📍 DETAILS</h1>
+
+    {% if locations %}
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; text-align: center;">
+            <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">AI 为您推荐的地点</h2>
+            <p style="color: var(--gray);">根据您的偏好，我们为您精心挑选了以下 <strong>{{ locations|length }}</strong> 个地点。请勾选您感兴趣的，然后生成最终路线。</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('detail_select') }}">
+            <div class="grid grid-2" style="margin-bottom: 2rem;">
+                {% for location in locations %}
+                <div class="location-card">
+                    <div class="location-checkbox">
+                        <input type="checkbox" name="selected_locations" value="{{ location.id }}" id="loc_{{ location.id }}">
+                        <div class="location-info" style="flex: 1;">
+                            <h3>{{ location.name }}</h3>
+                            <p class="location-address">📍 {{ location.address }}</p>
+                            <p style="margin: 0.5rem 0;">{{ location.description }}</p>
+
+                            <div class="location-tags">
+                                {% if location.attraction_type and location.attraction_type != 'NA' %}
+                                    {% for tag in location.attraction_type.split(';') %}
+                                        <span class="tag tag-attraction">{{ tag }}</span>
+                                    {% endfor %}
+                                {% endif %}
+                                {% if location.cuisine_type and location.cuisine_type != 'NA' %}
+                                    {% for tag in location.cuisine_type.split(';') %}
+                                        <span class="tag tag-cuisine">{{ tag }}</span>
+                                    {% endfor %}
+                                {% endif %}
+                                {% if location.cost_level %}
+                                    <span class="tag cost-level">
+                                        {% if location.cost_level == '1' %}💰
+                                        {% elif location.cost_level == '2' %}💰💰
+                                        {% elif location.cost_level == '3' %}💰💰💰
+                                        {% elif location.cost_level == '4' %}💰💰💰💰
+                                        {% elif location.cost_level == '5' %}💰💰💰💰💰
+                                        {% else %}{{ location.cost_level }}
+                                        {% endif %}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div style="text-align: center; margin: 2rem 0;">
+                <input type="submit" value="✨ 定制路线生成" class="btn btn-primary btn-large">
+                <a href="{{ url_for('reset_search') }}" class="btn btn-outline btn-large" style="margin-left: 1rem;">🔄 重置并返回</a>
+            </div>
+        </form>
+
+    {% else %}
+        <div class="card" style="padding: 3rem; text-align: center;">
+            <h2 style="color: var(--gray); margin-bottom: 1rem;">🗺️ Scenic Spot</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">目前没有推荐的地点。</p>
+            <a href="{{ url_for('search') }}" class="btn btn-primary btn-large">开始填写需求表单</a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // Add click handler to make entire card clickable
+    document.querySelectorAll('.location-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (e.target.type !== 'checkbox') {
+                const checkbox = this.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+            }
+            this.classList.toggle('selected', this.querySelector('input[type="checkbox"]').checked);
+        });
+
+        // Initialize selected state
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        if (checkbox.checked) {
+            card.classList.add('selected');
+        }
+    });
+</script>
+{% endblock %}

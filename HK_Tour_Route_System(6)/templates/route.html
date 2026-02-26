@@ -1,0 +1,142 @@
+{% extends "layout.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title mt-lg">🗺️ Route Map</h1>
+
+    <div class="card" style="padding: 2rem; margin-bottom: 2rem; text-align: center;">
+        <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">您的专属路线</h2>
+        <p style="color: var(--gray);">AI 已为您生成专属旅游路线，祝您旅途愉快！</p>
+    </div>
+
+    <!-- Map Container -->
+    <div id="map-container" class="map-container" style="position: relative; width:100%; height:500px; display:flex; align-items:center; justify-content:center; background-color: #f5f5f5;">
+        <p style="font-style: italic; color: #555;">🗺️ 路线规划中，请稍候... (正在调用高德地图 API)</p>
+    </div>
+
+    {% if locations %}
+        <!-- Route Information -->
+        <div class="section">
+            <h2 class="section-title">📋 Route Introduction - 您的专属行程单</h2>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-body">
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <strong style="color: var(--primary-color);">📍 出发点:</strong>
+                            <p style="margin: 0.5rem 0 0 0;">{{ start_point_str }}</p>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <strong style="color: var(--primary-color);">🏁 终点:</strong>
+                            <p style="margin: 0.5rem 0 0 0;">{{ end_point_str }}</p>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <strong style="color: var(--primary-color);">🎯 景点数量:</strong>
+                            <p style="margin: 0.5rem 0 0 0;">{{ locations|length }} 个地点</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Cards -->
+            <div class="grid grid-2">
+                {% for location in locations %}
+                <div class="card">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="card-title" style="margin: 0;">
+                            <span style="color: var(--accent-color); margin-right: 0.5rem;">{{ loop.index }}</span>
+                            {{ location.name }}
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="location-address" style="margin-bottom: 1rem;">📍 {{ location.address }}</p>
+                        <p style="color: var(--dark-gray);">{{ location.description }}</p>
+
+                        <div class="location-tags" style="margin-top: 1rem;">
+                            {% if location.attraction_type and location.attraction_type != 'NA' %}
+                                {% for tag in location.attraction_type.split(';') %}
+                                    <span class="tag tag-attraction">{{ tag }}</span>
+                                {% endfor %}
+                            {% endif %}
+                            {% if location.cuisine_type and location.cuisine_type != 'NA' %}
+                                {% for tag in location.cuisine_type.split(';') %}
+                                    <span class="tag tag-cuisine">{{ tag }}</span>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Save Route Form -->
+            {% if current_user.is_authenticated %}
+            <div class="card" style="margin-top: 2rem; padding: 2rem; text-align: center;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">💾 Save Route</h3>
+                <p style="color: var(--gray); margin-bottom: 1.5rem;">喜欢这条路线吗？保存到您的收藏夹以便随时查看！</p>
+                <form method="POST" action="{{ url_for('save_route') }}" style="max-width: 500px; margin: 0 auto;">
+                    {{ form.hidden_tag() }}
+                    <div class="form-group">
+                        {{ form.route_name(class="form-control", placeholder="给这条路线起个名字吧...") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary btn-large") }}
+                    </div>
+                </form>
+            </div>
+            {% else %}
+            <div class="card" style="margin-top: 2rem; padding: 2rem; text-align: center; background-color: #FFF3CD;">
+                <p style="margin: 0;"><strong>💡 提示：</strong> <a href="{{ url_for('login') }}">登录</a> 后可以保存您的专属路线哦！</p>
+            </div>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <div class="card" style="padding: 3rem; text-align: center; margin-top: 2rem;">
+            <h2 style="color: var(--gray); margin-bottom: 1rem;">您还没有选择任何地点</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">请返回定制页面开始您的旅程规划</p>
+            <a href="{{ url_for('search') }}" class="btn btn-primary btn-large">开始定制路线</a>
+        </div>
+    {% endif %}
+</div>
+
+    <!-- 1) 先加载我们的 map.js（定义 AMap_Load 回调） -->
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+
+    {% if map_api_key %}
+    <script>
+        // 向前端注入数据，map.js 会读取这些全局变量
+        window._ROUTE_DATA = {
+            locations: {{ locations|tojson }},
+            startPointStr: {{ start_point_str|tojson }},
+            endPointStr: {{ end_point_str|tojson }},
+            startPointCoords: {{ start_point_coords|tojson }},
+            endPointCoords: {{ end_point_coords|tojson }}
+        };
+
+        // AMap 主脚本（必须带 key 与 callback=AMap_Load）
+        (function loadAmap(){
+            const apiKey = {{ map_api_key|tojson }};
+            const scode = {{ map_scode|tojson }};
+            if (scode) {
+                window._AMapSecurityConfig = { securityJsCode: scode };
+            }
+            const s = document.createElement('script');
+            s.src = `https://webapi.amap.com/maps?v=2.0&key=${apiKey}&callback=AMap_Load`;
+            s.async = true;
+            s.defer = true;
+            s.onerror = function() {
+                const el = document.getElementById('map-container');
+                el.innerHTML = '<p style="color:red;padding:10px;">高德地图脚本加载失败（请检查 API Key / 网络）</p>';
+            };
+            document.head.appendChild(s);
+        })();
+    </script>
+    {% else %}
+    <script>
+        document.getElementById('map-container').innerHTML = '<p style="color: red; padding: 10px;"><b>高德地图配置错误:</b><br>API Key 未配置。请在服务器环境变量中设置 AMAP_API_KEY。</p>';
+    </script>
+    {% endif %}
+
+{% endblock %}

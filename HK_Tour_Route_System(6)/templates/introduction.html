@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}香港岛概览{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1400px;">
+    <h1 style="font-size: 3rem; font-weight: bold; color: #2B5F75; margin: 3rem 0 2rem 0; letter-spacing: 0.05em;">INTRODUCTION</h1>
+
+    <section style="display: flex; gap: 3rem; align-items: flex-start; margin-bottom: 4rem;">
+        <!-- 左侧文字介绍 -->
+        <div style="flex: 0 0 400px; padding: 2rem; background-color: #f8f8f8; border-left: 5px solid #2B8A9D;">
+            <p style="font-size: 1.2rem; line-height: 2; color: #333; margin: 0;">
+                Hong Kong Island, was formerly called Fan Chunzhou and Hong Shangluo.
+                Together with Kowloon and the New Territories, it is one of the three major regions of Hong Kong.
+                It covers an area of approximately <strong>78.65 square kilometers</strong>, and the highest peak is
+                <strong>Taiping Mountain</strong>, with an altitude of 552 meters, making it the second largest island within the territory.
+            </p>
+        </div>
+
+        <!-- 右侧大地图 -->
+        <div style="flex: 1;">
+            <img src="{{ url_for('static', filename='pic/introduction.png') }}"
+                 alt="香港岛地图"
+                 style="width: 100%; height: auto; display: block;">
+        </div>
+    </section>
+
+    <section style="margin-bottom: 4rem;">
+        <h2 style="font-size: 2rem; font-weight: bold; color: #2B5F75; margin-bottom: 2rem;">LEARN MORE:</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 4rem; font-size: 1.3rem; color: #2B5F75; font-weight: 500;">
+             <a href="{{ url_for('scenic') }}" style="text-decoration:none; color:#2B5F75;">Scenic Spot</a>
+             <a href="{{ url_for('food') }}" style="text-decoration:none; color:#2B5F75;">Food</a>
+             <a href="{{ url_for('transportation') }}" style="text-decoration:none; color:#2B5F75;">Transportation</a>
+             <a href="{{ url_for('shopping') }}" style="text-decoration:none; color:#2B5F75;">Shopping</a>
+             <a href="{{ url_for('climate') }}" style="text-decoration:none; color:#2B5F75;">Climate</a>
+             <a href="{{ url_for('history') }}" style="text-decoration:none; color:#2B5F75;">History</a>
+        </div>
+
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1400px;">
+  <h1 style="font-size: 3rem; font-weight: bold; color: #2B5F75; margin: 3rem 0 2rem 0;">HISTORY</h1>
+  <section style="display: flex; gap: 3rem; align-items: flex-start;">
+    <div style="flex: 0 0 400px; padding: 2rem; background-color: #f8f8f8; border-left: 5px solid #2B8A9D;">
+      <p style="font-size: 1.2rem; line-height: 2;">
+        Hong Kong Island’s history dates back to the early 19th century, when it became a British colony.
+        From <strong>colonial architecture in Central</strong> to the <strong>Preserved Heritage Sites in Sheung Wan</strong>,
+        the island tells the story of cultural fusion and urban evolution.
+      </p>
+    </div>
+    <div style="flex: 1;">
+      <img src="{{ url_for('static', filename='pic/wp4212659-hong-kong-flag-wallpapers.jpg') }}" alt="History" style="width: 80%; border-radius: 1rem;">
+    </div>
+  </section>
+</div>
+{% endblock %}

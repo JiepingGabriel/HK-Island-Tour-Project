@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+{% block title %}个人中心{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title mt-lg">👤 MY</h1>
+
+    <div class="card" style="padding: 2rem; margin-bottom: 2rem; text-align: center;">
+        <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">Hi, {{ current_user.username }}！</h2>
+        <p style="color: var(--gray);">欢迎回来，这里是您的个人中心。</p>
+    </div>
+
+    <!-- My Collection Section -->
+    <section class="section">
+        <div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, rgba(43, 138, 157, 0.1) 0%, rgba(90, 185, 184, 0.1) 100%);">
+            <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                ⭐ My Collection
+            </h2>
+            <p style="color: var(--gray); margin: 0;">
+                {% if saved_routes %}
+                    您有 <strong>{{ saved_routes|length }}</strong> 条已收藏的路线
+                {% else %}
+                    您还没有收藏任何路线
+                {% endif %}
+            </p>
+        </div>
+
+        {% if saved_routes %}
+            <div class="grid grid-3">
+                {% for route in saved_routes %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">{{ route.route_name }}</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="color: var(--gray); margin-bottom: 0.5rem;">
+                            <strong>📍 出发点:</strong> {{ route.start_point }}
+                        </p>
+                        <p style="color: var(--gray); font-size: 0.9rem;">
+                            <strong>🕒 收藏于:</strong> {{ route.created_at.strftime('%Y-%m-%d %H:%M') }}
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ url_for('load_saved_route', route_id=route.id) }}" class="btn btn-primary">
+                            查看路线
+                        </a>
+                        <form method="POST" action="{{ url_for('delete_route', route_id=route.id) }}" style="display:inline;">
+                            {{ delete_form.hidden_tag() }}
+                            {{ delete_form.submit(class="btn btn-danger", value="删除", onclick="return confirm('您确定要删除这条收藏吗？')") }}
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="card" style="padding: 1rem; margin-top: 1.5rem; background-color: #FFF3CD; border-left: 4px solid var(--warning);">
+                <small style="color: #856404;">
+                    <strong>💡 提示：</strong> 路线收藏上限为 20 条，达到上限后新收藏会覆盖最早的记录。
+                </small>
+            </div>
+        {% else %}
+            <div class="card" style="padding: 3rem; text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;">📍</div>
+                <h3 style="color: var(--gray); margin-bottom: 1rem;">您还没有收藏任何路线</h3>
+                <p style="color: var(--gray); margin-bottom: 1.5rem;">开始定制您的专属香港岛旅游路线吧！</p>
+                <a href="{{ url_for('search') }}" class="btn btn-primary btn-large">开始定制路线</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <h2 class="section-title">📂 My Collection Categories</h2>
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🏛️ History & Humanity</h3>
+                </div>
+                <div class="card-body">
+                    <p style="color: var(--gray);">收藏的历史文化类景点和路线</p>
+                    <p style="color: var(--gray); font-style: italic; font-size: 0.9rem;">（功能开发中）</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🚇 Transportation</h3>
+                </div>
+                <div class="card-body">
+                    <p style="color: var(--gray);">常用的交通路线和换乘方案</p>
+                    <p style="color: var(--gray); font-style: italic; font-size: 0.9rem;">（功能开发中）</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🗺️ Scenic Spot</h3>
+                </div>
+                <div class="card-body">
+                    <p style="color: var(--gray);">收藏的景点标记和游览计划</p>
+                    <p style="color: var(--gray); font-style: italic; font-size: 0.9rem;">（功能开发中）</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🍽️ Food</h3>
+                </div>
+                <div class="card-body">
+                    <p style="color: var(--gray);">收藏的美食餐厅和小吃店</p>
+                    <p style="color: var(--gray); font-style: italic; font-size: 0.9rem;">（功能开发中）</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🛍️ Shopping</h3>
+                </div>
+                <div class="card-body">
+                    <p style="color: var(--gray);">收藏的购物中心和特色商店</p>
+                    <p style="color: var(--gray); font-style: italic; font-size: 0.9rem;">（功能开发中）</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🗺️ Route</h3>
+                </div>
+                <div class="card-body">
+                    <p style="color: var(--gray);">您保存的完整旅游路线</p>
+                    <p><strong>{{ saved_routes|length }}</strong> 条已收藏路线</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}港岛人文地图{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="nav-header">
+        <div class="container">
+            <nav class="nav-container">
+                <div class="nav-links">
+                    <a href="{{ url_for('home') }}">HOME</a>
+                    <a href="{{ url_for('introduction') }}">Introduction</a>
+                    <a href="{{ url_for('search') }}">Search</a>
+                    <a href="{{ url_for('detail_select') }}">Detail&Select</a>
+                    <a href="{{ url_for('my') }}">MY</a>
+                    <a href="{{ url_for('overview') }}">Overview</a>
+                </div>
+
+                <div class="nav-auth">
+                    {% if current_user.is_authenticated %}
+                        <span class="username">{{ current_user.username }}</span>
+                        <a href="{{ url_for('logout') }}">登出</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}">登录</a>
+                        <a href="{{ url_for('register') }}">注册</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 港岛人文地图 | Humanistic Map of Hong Kong Island</p>
+        </div>
+    </footer>
+</body>
+</html>

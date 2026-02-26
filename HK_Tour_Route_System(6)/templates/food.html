@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Food{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1400px;">
+  <h1 style="font-size: 3rem; font-weight: bold; color: #2B5F75; margin: 3rem 0 2rem 0;">FOOD</h1>
+  <section style="display: flex; gap: 3rem; align-items: flex-start;">
+    <div style="flex: 0 0 400px; padding: 2rem; background-color: #f8f8f8; border-left: 5px solid #2B8A9D;">
+      <p style="font-size: 1.2rem; line-height: 2;">
+        Hong Kong Island is a paradise for food lovers. From <strong>dim sum in Central</strong> to <strong>seafood in Aberdeen</strong>, the island’s cuisine reflects its multicultural roots.
+        Don’t miss the <strong>cha chaan teng</strong> experience, where East meets West in dishes like milk tea, pineapple buns, and Hong Kong-style French toast.
+      </p>
+    </div>
+    <div style="flex: 1;">
+      <img src="{{ url_for('static', filename='pic/Featured-image-Chinese-Hong-Kong-Food-dim-sum.jpg') }}" alt="Hong Kong Food" style="width: 80%; border-radius: 1rem;">
+    </div>
+  </section>
+</div>
+{% endblock %}

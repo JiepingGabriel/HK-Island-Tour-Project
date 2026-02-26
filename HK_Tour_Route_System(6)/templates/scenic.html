@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Scenic Spot{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1400px;">
+  <h1 style="font-size: 3rem; font-weight: bold; color: #2B5F75; margin: 3rem 0 2rem 0; letter-spacing: 0.05em;">SCENIC SPOT</h1>
+  <section style="display: flex; gap: 3rem; align-items: flex-start; margin-bottom: 4rem;">
+    <div style="flex: 0 0 400px; padding: 2rem; background-color: #f8f8f8; border-left: 5px solid #2B8A9D;">
+      <p style="font-size: 1.2rem; line-height: 2; color: #333; margin: 0;">
+        Hong Kong Island is home to iconic landmarks such as <strong>Victoria Peak</strong>, <strong>Repulse Bay</strong>, and the <strong>Central–Mid-Levels Escalator</strong>.
+        These attractions blend the city's natural beauty with urban vibrancy, offering panoramic views, seaside tranquility, and a glimpse into local life.
+      </p>
+    </div>
+    <div style="flex: 1;">
+      <img src="{{ url_for('static', filename='pic/wp4550582-hong-kong-4k-wallpapers.jpg') }}" alt="Scenic View" style="width: 80%; border-radius: 1rem;">
+    </div>
+  </section>
+</div>
+{% endblock %}

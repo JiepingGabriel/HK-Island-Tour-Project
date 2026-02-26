@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block title %}主页 - 港岛人文地图{% endblock %}
+
+{% block content %}
+<style>
+    /* 为整个主页设置背景 */
+    body {
+        background: linear-gradient(135deg, rgba(43, 138, 157, 0.3) 0%, rgba(30, 99, 115, 0.4) 100%),
+                    url('{{ url_for('static', filename='pic/main_background.png') }}');
+        background-size: contain;
+        background-position: center top;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+
+    /* 让各个section的背景半透明，以显示背景图片 */
+    .hero {
+        background: rgba(43, 138, 157, 0.1) !important;
+    }
+
+    .section .card {
+        background-color: rgba(255, 255, 255, 0.95);
+    }
+</style>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Humanistic Map of<br>Hong Kong Island</h1>
+        <p class="hero-subtitle">歡迎來到港岛 | Welcome To Hong Kong Island</p>
+        <div>
+            <a href="{{ url_for('introduction') }}" class="btn btn-primary btn-large">探索香港岛</a>
+            <a href="{{ url_for('search') }}" class="btn btn-secondary btn-large">定制专属路线</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">✨ What can I help you?</h2>
+        <div class="grid grid-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🗺️ Scenic Spot</h3>
+                </div>
+                <div class="card-body">
+                    <p>探索香港岛最具代表性的景点，从太平山顶到维多利亚港，每一处都有独特的故事。</p>
+                    <a href="{{ url_for('introduction') }}" class="btn btn-outline">了解更多</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🍽️ Food</h3>
+                </div>
+                <div class="card-body">
+                    <p>品尝地道港式美食，从传统茶餐厅到米其林餐厅，满足你的味蕾。</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-outline">开始探索</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🚇 Transportation</h3>
+                </div>
+                <div class="card-body">
+                    <p>便捷的交通网络，包括MTR、巴士和电车，让你轻松游览整个香港岛。</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-outline">定制路线</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

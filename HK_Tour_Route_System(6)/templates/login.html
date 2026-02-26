@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}登录{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2>WELCOME!</h2>
+        <p class="form-subtitle">Log-in</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.email.label }}
+            {{ form.email(class="form-control", placeholder="Phone Number/E-mail") }}
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <span class="form-error">{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control", placeholder="Password") }}
+            {% if form.password.errors %}
+                {% for error in form.password.errors %}
+                    <span class="form-error">{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary btn-block btn-large") }}
+        </div>
+    </form>
+
+    <div class="form-link">
+        <p style="margin-bottom: 0.5rem;">Forgot Password?</p>
+        <p>还没有帐户？ <a href="{{ url_for('register') }}">点此注册 / CREATE ACCOUNT</a></p>
+    </div>
+</div>
+{% endblock %}

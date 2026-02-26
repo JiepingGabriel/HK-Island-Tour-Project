@@ -1,0 +1,309 @@
+{% extends "layout.html" %}
+{% block title %}定制路线{% endblock %}
+
+{% block content %}
+<style>
+    .autocomplete-container {
+        position: relative;
+        width: 100%;
+    }
+    .autocomplete-items {
+        position: absolute;
+        border: 1px solid var(--light-gray);
+        border-bottom: none;
+        border-top: none;
+        z-index: 99;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: 200px;
+        overflow-y: auto;
+        background-color: var(--white);
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        box-shadow: var(--shadow-md);
+    }
+    .autocomplete-items div {
+        padding: 10px;
+        cursor: pointer;
+        background-color: #fff;
+        border-bottom: 1px solid var(--light-gray);
+    }
+    .autocomplete-items div:hover {
+        background-color: rgba(43, 138, 157, 0.1);
+    }
+    .autocomplete-active {
+        background-color: var(--primary-color) !important;
+        color: #ffffff;
+    }
+</style>
+
+<div class="container-narrow">
+    <h1 class="section-title mt-lg">🔍 SEARCH</h1>
+    <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">定制您的专属路线</h2>
+        <p style="color: var(--gray);">请填写您的旅行偏好，AI 将为您推荐最适合的路线。</p>
+        <div style="background-color: #FFF3CD; padding: 1rem; border-radius: var(--radius-md); margin-top: 1rem; border-left: 4px solid var(--warning);">
+            <strong>💡 温馨提示：</strong> 信息填写越详细，AI 推荐的路线越符合您的偏好！
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('search') }}">
+        {{ form.hidden_tag() }}
+
+        <fieldset>
+            <legend>🗺️ Basic Information of the Trip</legend>
+
+            <div class="form-group">
+                <label for="starting_position">
+                    📍 Starting position <span style="color: var(--danger);">*</span>
+                </label>
+                <div class="autocomplete-container" id="start-container">
+                    {{ form.starting_position(class="form-control", autocomplete="off", placeholder="请输入出发位置") }}
+                </div>
+                {% if form.starting_position.errors %}
+                    {% for error in form.starting_position.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                {% endif %}
+                <span class="form-text">请输入您的出发位置</span>
+            </div>
+
+            <div class="form-group">
+                <label for="destination_location">
+                    🏨 Destination Location (Optional) <span style="color: var(--danger);">*</span>
+                </label>
+                <div class="autocomplete-container" id="end-container">
+                    {{ form.destination_location(class="form-control", autocomplete="off", placeholder="请输入目的地位置") }}
+                </div>
+                {% if form.destination_location.errors %}
+                    {% for error in form.destination_location.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                {% endif %}
+                <span class="form-text">如果您有固定的住宿地点或最终目的地，请在此填写</span>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">⏱️ Estimated Duration</label>
+                {{ form.duration(class="form-control", placeholder="预计游览时长（小时）") }}
+                <span class="form-text">建议 1-12 小时，系统将根据时长合理安排景点数量</span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>🚶 Transportation Preference</legend>
+
+            <div class="form-group">
+                <label>主要交通方式 (可多选)</label>
+                <div class="checkbox-group">
+                    {{ form.transport_pref(class="form-control") }}
+                </div>
+                <span class="form-text">选择您倾向使用的交通方式：步行🚶 / MTR🚇 / 巴士🚌 / 出租车🚖 / 混合使用🔄</span>
+            </div>
+
+            <div class="form-group">
+                <label for="walking_acceptance">Walking Acceptance</label>
+                <div class="range-slider">
+                    {{ form.walking_acceptance(class="form-control", type="range", min="1", max="5") }}
+                    <div class="range-labels">
+                        <span>Easy walking ←</span>
+                        <span>→ Running at top speed</span>
+                    </div>
+                </div>
+                <span class="form-text">1: 轻松步行，5: 接受长距离步行</span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>🍽️ Food experience preferences</legend>
+
+            <div class="form-group">
+                <label>Cuisine selection (请选择 1-3 项最感兴趣的菜系)</label>
+                <div class="checkbox-group">
+                    {{ form.cuisine_pref(class="form-control") }}
+                </div>
+                <span class="form-text">🌟 推荐搭配：港式茶餐厅 + 传统粤菜 = 经典香港味道</span>
+            </div>
+
+            <div class="form-group">
+                <label for="dining_budget">Dining Budget</label>
+                <div class="range-slider">
+                    {{ form.dining_budget(class="form-control", type="range", min="1", max="5") }}
+                    <div class="range-labels">
+                        <span>💰 Economical ←</span>
+                        <span>→ Luxurious 💎</span>
+                    </div>
+                </div>
+                <span class="form-text">1: < 50 HKD / 2: 50-100 / 3: 100-200 / 4: 200-500 / 5: > 500 HKD</span>
+            </div>
+
+            <div class="form-group">
+                <label for="dietary_requirements">Special dietary requirements</label>
+                {{ form.dietary_requirements(class="form-control", placeholder="例如：素食、不吃辣、过敏食材等") }}
+                <span class="form-text">如有特殊饮食需求，请在此说明</span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>🏛️ Tourist attraction interest preferences</legend>
+            <p style="color: var(--gray); font-style: italic; margin-bottom: 1rem;">*请对以下景点类型进行评分（⭐ 到 ⭐⭐⭐⭐⭐）</p>
+
+            <div class="form-group">
+                <label>📚 Historical and Cultural (历史与文化)</label>
+                {{ form.attraction_pref_history(class="form-control") }}
+                <span class="form-text">博物馆、历史遗迹、文化古迹 - 如：中环警署建筑群、孙中山纪念馆</span>
+            </div>
+
+            <div class="form-group">
+                <label>🌳 Natural Scenery Category (自然风光类)</label>
+                {{ form.attraction_pref_nature(class="form-control") }}
+                <span class="form-text">公园、海滨景观、山景 - 如：香港公园、太平山</span>
+            </div>
+
+            <div class="form-group">
+                <label>🛍️ Shopping Mall Category (购物商城类)</label>
+                {{ form.attraction_pref_shopping(class="form-control") }}
+                <span class="form-text">购物中心、特色商店 - 如：时代广场、IFC Mall</span>
+            </div>
+
+            <div class="form-group">
+                <label>🎬 Hong Kong Movie Check-in Category (香港电影打卡类)</label>
+                {{ form.attraction_pref_movie(class="form-control") }}
+                <span class="form-text">电影拍摄地、与影视相关 - 如：《重庆森林》拍摄地半山扶梯</span>
+            </div>
+
+            <div class="form-group">
+                <label>🏙️ City Scenery Category (城市风貌类)</label>
+                {{ form.attraction_pref_cityscape(class="form-control") }}
+                <span class="form-text">现代建筑、城市景观 - 如：中环摩天轮、天际线</span>
+            </div>
+
+            <div class="form-group">
+                <label>🎡 Amusement Facilities (游乐设施)</label>
+                {{ form.attraction_pref_amusement(class="form-control") }}
+                <span class="form-text">娱乐项目、体验活动 - 如：大馆当代艺术馆</span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>👥 Personalized needs</legend>
+
+            <div class="form-group">
+                <label for="itinerary_pref">Tour itinerary preference</label>
+                <div class="range-slider">
+                    {{ form.itinerary_pref(class="form-control", type="range", min="1", max="10") }}
+                    <div class="range-labels">
+                        <span>Deep experience ←</span>
+                        <span>→ Efficient check-in</span>
+                    </div>
+                </div>
+                <span class="form-text">1: 深度体验 (少而精), 10: 高效打卡 (多而快)。系统将根据您的选择调整景点数量</span>
+            </div>
+
+            <div class="form-group">
+                <label for="traveling_group">Traveling groups</label>
+                {{ form.traveling_group(class="form-control") }}
+                <span class="form-text">独自旅行 / 情侣约会 / 家庭出游 / 朋友结伴 / 商务出行</span>
+            </div>
+
+            <div class="form-group">
+                <label for="photo_importance">The Importance of Taking Photos</label>
+                <div class="range-slider">
+                    {{ form.photo_importance(class="form-control", type="range", min="1", max="5") }}
+                    <div class="range-labels">
+                        <span>📸 Take pictures casually ←</span>
+                        <span>→ Get professional photos 📷</span>
+                    </div>
+                </div>
+                <span class="form-text">评分高将优先推荐热门打卡地和最佳拍摄位置</span>
+            </div>
+
+            <div class="form-group">
+                <label for="special_interest">Special interest point</label>
+                {{ form.special_interest(class="form-control", placeholder="例如：独立咖啡店、二手书店、艺术画廊、特色市场等") }}
+                <span class="form-text">您的特殊兴趣点，我们将尽量为您匹配相关地点</span>
+            </div>
+
+            <div class="form-group">
+                <label for="other_requirements">Other Special Requirements</label>
+                {{ form.other_requirements(class="form-control", placeholder="任何其他特殊需求", rows="3") }}
+                <span class="form-text">任何特殊要求，如：需要无障碍设施、避开人群、希望有休息区等</span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>✨ Intelligent recommendation settings (optional)</legend>
+
+            <div class="form-group">
+                <label>Discovery Preferences</label>
+                <div class="checkbox-group">
+                    {{ form.discovery_pref(class="form-control") }}
+                </div>
+                <span class="form-text">选择您的探索风格：经典必访路线 / 小众特色路线 / 本地人推荐 / 网红热门路线</span>
+            </div>
+        </fieldset>
+
+        <div class="form-group" style="margin-top: 2rem; text-align: center;">
+            {{ form.submit(class="btn btn-primary btn-large", value="🚀 Generate my personalized travel route for Hong Kong") }}
+            <a href="{{ url_for('reset_search') }}" class="btn btn-outline btn-large" style="margin-left: 1rem;">🔄 重置表单</a>
+        </div>
+    </form>
+</div>
+<script>
+    //
+    const allLocationNames = {{ location_names|tojson }};
+
+    function setupAutocomplete(inputId, containerId, names) {
+        const inp = document.getElementById(inputId);
+        const container = document.getElementById(containerId);
+        let currentFocus;
+
+        inp.addEventListener("input", function(e) {
+            let a, b, i, val = this.value;
+            closeAllLists();
+            if (!val) { return false; }
+            currentFocus = -1;
+
+            a = document.createElement("DIV");
+            a.setAttribute("id", this.id + "autocomplete-list");
+            a.setAttribute("class", "autocomplete-items");
+            container.appendChild(a);
+
+            for (i = 0; i < names.length; i++) {
+                //
+                if (names[i].includes(val)) {
+                    b = document.createElement("DIV");
+                    //
+                    b.innerHTML = names[i].replace(val, "<strong>" + val + "</strong>");
+
+                    b.addEventListener("click", function(e) {
+                        //
+                        inp.value = this.innerText; //
+                        closeAllLists();
+                    });
+                    a.appendChild(b);
+                }
+            }
+        });
+
+        //
+        function closeAllLists() {
+            var x = document.getElementsByClassName("autocomplete-items");
+            for (var i = 0; i < x.length; i++) {
+                x[i].parentNode.removeChild(x[i]);
+            }
+        }
+
+        //
+        document.addEventListener("click", function (e) {
+            if (e.target !== inp) {
+                closeAllLists(e.target);
+            }
+        });
+    }
+
+    //
+    setupAutocomplete("starting_position", "start-container", allLocationNames);
+    setupAutocomplete("destination_location", "end-container", allLocationNames);
+</script>
+{% endblock %}

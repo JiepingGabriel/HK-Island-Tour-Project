@@ -1,0 +1,18 @@
+id,name,description,address,longitude,latitude,cost_level,attraction_type,cuisine_type,group_suitability,itinerary_style,discovery_tags,other_tags
+1,太平山顶 (凌霄阁),香港的最高点，提供俯瞰维多利亚港和城市天际线的标志性景观。是游客和摄影爱好者的必到之地。山顶缆车本身就是一种历史体验。,太平山顶道128号,114.1499,22.2709,2,Nature;Cityscape,Cafe;Western,Romantic;Family;Friends;Solo,EfficientCheckIn,Classic;Social;MustVisit;PhotoSpot,EasyWalk
+2,大馆 (中区警署建筑群),由前中区警署、中央裁判司署和域多利监狱活化而成的古迹和艺术中心。提供历史展览、当代艺术、表演和餐饮，充满文艺气息。,中环荷李活道10号,114.1530,22.2818,2,Historical;Amusement,Western;Cafe;Japanese,Friends;Solo;Romantic,DeepExperience,Unique;PhotoSpot;Art,MTR-nearby
+3,中环至半山自动扶梯,全球最长的户外有盖自动扶梯系统。王家卫的《重庆森林》曾在此取景，使其成为影迷的朝圣地。沿途经过苏豪区，遍布特色酒吧和餐厅。,中环租庇利街,114.1557,22.2826,1,Cityscape;Movie,NA,Friends;Solo,EfficientCheckIn,Classic;Unique;Social;Local,MTR-nearby;EasyWalk
+4,文武庙,香港最古老、最著名的寺庙之一，供奉文帝和武帝。庙内香火鼎盛，挂满了大型的塔香，极具东方色彩，是体验本地宗教文化的好去处。,上环荷李活道124-126号,114.1501,22.2840,1,Historical,NA,Solo;Friends,EfficientCheckIn,Classic;Local;Unique,EasyWalk
+5,PMQ 元创方,前身为已婚警察宿舍，现已活化为香港的创意设计中心。汇集了众多本地设计师的工作室和精品店，以及各种独立咖啡馆和餐厅。,中环鸭巴甸街35号,114.1510,22.2831,2,Shopping;Amusement,Cafe;Japanese,Friends;Solo;Romantic,DeepExperience,Unique;Local;Art;PhotoSpot,EasyWalk
+6,国际金融中心商场 (IFC Mall),香港顶级的购物商场之一，汇聚了众多国际奢侈品牌、高端餐厅和苹果旗舰店。商场与机场快线香港站相连，交通便利。,中环金融街8号,114.1582,22.2852,4,Shopping;Cityscape,Cantonese;Western;Japanese,Friends;Business,EfficientCheckIn,Classic;Social;Luxury,MTR-nearby;EasyWalk
+7,香港公园,位于中环的城市绿洲，拥有巨大温室（尤德观鸟园）、人工湖和香港茶具文物馆。是闹市中放松和亲近自然的好地方。,中环红棉路19号,114.1593,22.2785,1,Nature;Historical,DimSum,Family;Solo,DeepExperience,Classic;Local,EasyWalk;MTR-nearby
+8,香港摩天轮,位于中环海滨的60米高摩天轮，提供了维多利亚港的另一种观景角度，尤其在傍晚和夜晚景色迷人，适合情侣和家庭。,中环民光街33号,114.1610,22.2839,2,Amusement;Cityscape,NA,Romantic;Family;Friends,EfficientCheckIn,Social;PhotoSpot,MTR-nearby;EasyWalk
+9,兰桂坊,香港最著名的夜生活和餐饮区，街道两旁布满了酒吧、俱乐部和餐厅。是体验香港夜生活和国际美食的热门地点。,中环兰桂坊,114.1552,22.2811,4,Cityscape,Western;Japanese;Thai,Friends;Solo,EfficientCheckIn,Classic;Social;Nightlife,MTR-nearby
+10,蘭芳園 (中环总店),丝袜奶茶和鸳鸯的创始鼻祖，保留了传统大排档风格。其秘制捞丁和猪扒包非常有名，是体验地道港式风味的必到之地。,中环结志街2号,114.1543,22.2826,2,Historical,ChaChaanTeng,Friends;Solo;Family,EfficientCheckIn,Classic;Local;MustVisit,EasyWalk
+11,九记牛腩,以其清汤牛腩和咖喱牛腩伊面闻名，是香港最著名的牛腩面店之一。店外经常大排长龙，是许多美食家和游客的必到之地。,中环歌赋街21号,114.1523,22.2842,2,NA,Cantonese,Friends;Solo;Family,EfficientCheckIn,Classic;Local;Social;MustVisit,EasyWalk
+12,添好运点心专门店 (中环),号称是“全球最平价的米其林一星餐厅”，以其高品质但价格亲民的即叫即蒸点心而闻名。招牌菜是酥皮焗叉烧包。,中环香港站L1层12A号铺,114.1573,22.2859,2,NA,DimSum,Friends;Family;Solo,EfficientCheckIn,Classic;Social;Budget,MTR-nearby
+13,龙景轩,全球首家获得米其林三星评级的中餐厅，位于四季酒店。提供精致的顶级粤菜和点心，服务一流，可观赏维港景色。,中环金融街8号四季酒店4楼,114.1583,22.2858,5,Cityscape,Cantonese,Romantic;Business,DeepExperience,Classic;Luxury,MTR-nearby
+14,% Arabica (IFC店),源自京都的网红咖啡店，以其高品质的咖啡和极简主义设计闻名。位于IFC的分店是拍摄维港景色的绝佳窗口。,中环金融街8号国际金融中心商场1楼1050号铺,114.1585,22.2850,2,Cityscape,Cafe,Solo;Friends,EfficientCheckIn,Social;PhotoSpot;Unique,MTR-nearby
+15,利东街 (囍帖街),经过重建的湾仔旧区，现在是欧洲风格的步行街。两旁是特色商店、餐厅和咖啡馆，常有艺术装置，非常适合拍照和悠闲逛街。,湾仔皇后大道东200号,114.1724,22.2769,3,Shopping;Cityscape,Cafe;Western,Romantic;Friends,DeepExperience,Social;PhotoSpot;Unique,MTR-nearby
+16,香港海事博物馆,位于中环8号码头，全面介绍香港的海事历史和全球航运业。博物馆设计现代，互动性强，是了解香港历史的独特视角。,中环8号码头,114.1594,22.2872,2,Historical;Amusement,NA,Family;Solo,DeepExperience,Unique;Local,MTR-nearby
+17,石板街 (砵甸乍街),中环一条充满历史感的街道，地面由凹凸不平的石板铺成。街道两旁是售卖服装、饰品和节日道具的传统摊档，非常适合街拍。,中环砵甸乍街,114.1552,22.2829,1,Historical;Shopping;Cityscape,NA,Solo;Friends,EfficientCheckIn,Classic;Local;Unique;PhotoSpot,MTR-nearby

@@ -1,0 +1,177 @@
+{% extends "layout.html" %}
+{% block title %}关于项目{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title mt-lg">📊 OVERVIEW</h1>
+
+    <div class="card" style="padding: 2rem; margin-bottom: 2rem; text-align: center; background: linear-gradient(135deg, rgba(43, 138, 157, 0.1) 0%, rgba(90, 185, 184, 0.1) 100%);">
+        <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">Humanistic Map of Hong Kong Island</h2>
+        <p style="color: var(--gray);">AI 驱动的智能旅游路线规划系统</p>
+    </div>
+
+    <!-- Project Introduction -->
+    <section class="section">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">🎯 项目介绍</h2>
+            </div>
+            <div class="card-body">
+                <p>本系统是一个基于人工智能的香港岛旅游路线规划平台，旨在为游客提供个性化、智能化的旅游体验。</p>
+                <p>系统通过收集用户的旅行偏好（包括交通方式、美食口味、景点兴趣、出游人群等），利用 AI 技术为每位用户量身定制专属的游览路线。</p>
+
+                <h3 style="color: var(--primary-color); margin-top: 1.5rem; margin-bottom: 1rem;">核心功能</h3>
+                <ul style="line-height: 2;">
+                    <li>✨ <strong>AI 智能推荐：</strong>基于本地 Ollama Mistral 模型，结合用户偏好进行智能景点推荐</li>
+                    <li>🗺️ <strong>可视化路线：</strong>集成高德地图 API，实时规划最优行驶路线</li>
+                    <li>🎨 <strong>个性化定制：</strong>支持多维度偏好设置，包括景点类型、餐饮预算、交通方式等</li>
+                    <li>💾 <strong>路线收藏：</strong>用户可保存喜欢的路线，随时查看和重新规划</li>
+                    <li>🔐 <strong>用户系统：</strong>完整的用户注册、登录和个人中心功能</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Description -->
+    <section class="section">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">🗄️ Database Description</h2>
+            </div>
+            <div class="card-body">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">数据库架构</h3>
+
+                <div class="grid grid-2" style="margin-bottom: 1.5rem;">
+                    <div style="border: 2px solid var(--light-gray); border-radius: var(--radius-md); padding: 1rem;">
+                        <h4 style="color: var(--primary-color);">📍 Location Database (CSV)</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;">存储香港岛所有旅游景点和餐饮地点的详细信息</p>
+                        <ul style="font-size: 0.9rem; line-height: 1.8;">
+                            <li>基本信息：名称、地址、经纬度</li>
+                            <li>分类标签：景点类型、菜系类型</li>
+                            <li>特征属性：消费等级、适合人群、游览风格</li>
+                            <li>推荐标签：经典/小众/本地/网红</li>
+                        </ul>
+                    </div>
+
+                    <div style="border: 2px solid var(--light-gray); border-radius: var(--radius-md); padding: 1rem;">
+                        <h4 style="color: var(--primary-color);">👤 User Database (SQLite)</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;">用户账户和收藏路线的持久化存储</p>
+                        <ul style="font-size: 0.9rem; line-height: 1.8;">
+                            <li><strong>User 表：</strong>用户名、邮箱、密码（加密）</li>
+                            <li><strong>SavedRoute 表：</strong>路线名称、起点、地点ID列表、创建时间</li>
+                            <li>支持用户与路线的一对多关系</li>
+                            <li>最多保存 20 条路线记录</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">数据特点</h3>
+                <p>系统采用混合数据库架构：</p>
+                <ul style="line-height: 2;">
+                    <li>地点数据使用 <strong>CSV 文件</strong>存储，便于快速读取和批量更新</li>
+                    <li>用户数据使用 <strong>SQLite 关系数据库</strong>，确保数据安全性和一致性</li>
+                    <li>所有地点数据在应用启动时加载到内存缓存，提升查询性能</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Used AI Tools -->
+    <section class="section">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">🤖 Used AI Tools</h2>
+            </div>
+            <div class="card-body">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">AI 技术栈</h3>
+
+                <div style="border: 2px solid var(--primary-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem; background-color: rgba(43, 138, 157, 0.05);">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">🧠 Ollama + Mistral (本地 LLM)</h4>
+                    <p style="margin-bottom: 1rem;">系统核心推荐引擎，基于 Mistral 大语言模型进行智能景点推荐。</p>
+
+                    <strong>技术特点：</strong>
+                    <ul style="line-height: 2; margin-top: 0.5rem;">
+                        <li>✅ <strong>本地部署：</strong>所有 AI 推理在本地运行，保护用户隐私</li>
+                        <li>✅ <strong>RAG 技术：</strong>检索增强生成，将地点数据库作为知识库</li>
+                        <li>✅ <strong>智能回退：</strong>当 Ollama 不可用时，自动切换到规则引擎</li>
+                        <li>✅ <strong>提示工程：</strong>精心设计的 Prompt 确保推荐准确性</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">推荐算法流程</h3>
+                <ol style="line-height: 2;">
+                    <li><strong>偏好收集：</strong>系统收集用户的 15+ 维度偏好信息</li>
+                    <li><strong>知识检索：</strong>将地点数据库（CSV）加载到 AI 上下文中</li>
+                    <li><strong>智能匹配：</strong>Mistral 模型分析用户偏好，从知识库中筛选匹配地点</li>
+                    <li><strong>结果优化：</strong>过滤起点/终点，确保推荐地点的合理性</li>
+                    <li><strong>路线规划：</strong>调用高德地图 API 生成可视化行驶路线</li>
+                </ol>
+
+                <div style="background-color: #FFF3CD; padding: 1rem; border-radius: var(--radius-md); margin-top: 1.5rem; border-left: 4px solid var(--warning);">
+                    <strong>💡 温馨提示：</strong> 使用 AI 功能前，请确保本地已安装并运行 Ollama 服务：
+                    <code style="display: block; background-color: var(--dark-gray); color: var(--white); padding: 0.5rem; border-radius: var(--radius-sm); margin-top: 0.5rem; font-family: monospace;">
+                        ollama serve && ollama pull mistral
+                    </code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members / Team -->
+    <section class="section">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">👥 Members - Group 8</h2>
+            </div>
+            <div class="card-body" style="text-align: center;">
+                <p style="color: var(--gray); margin-bottom: 2rem;">香港岛人文地图项目由 Group 8 团队倾情打造</p>
+
+                <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                    <div style="font-size: 4rem; opacity: 0.8;">👨‍💻</div>
+                    <div style="font-size: 4rem; opacity: 0.8;">👩‍💻</div>
+                    <div style="font-size: 4rem; opacity: 0.8;">👨‍💻</div>
+                    <div style="font-size: 4rem; opacity: 0.8;">👩‍💻</div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); color: var(--white); padding: 2rem; border-radius: var(--radius-lg); margin-top: 2rem;">
+                    <h3 style="color: var(--white); margin-bottom: 1rem;">技术栈</h3>
+                    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">Flask</span>
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">Python</span>
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">SQLAlchemy</span>
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">Ollama</span>
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">Mistral</span>
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">AMap API</span>
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">JavaScript</span>
+                        <span style="background-color: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm);">HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="section">
+        <h2 class="section-title">🚀 快速开始</h2>
+        <div class="grid grid-3">
+            <a href="{{ url_for('introduction') }}" class="card" style="text-decoration: none; color: inherit; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🗺️</div>
+                <h3 style="color: var(--primary-color);">了解香港岛</h3>
+                <p style="color: var(--gray);">探索香港岛的历史、文化和景点</p>
+            </a>
+
+            <a href="{{ url_for('search') }}" class="card" style="text-decoration: none; color: inherit; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+                <h3 style="color: var(--primary-color);">定制路线</h3>
+                <p style="color: var(--gray);">填写偏好表单，AI 为您定制专属路线</p>
+            </a>
+
+            <a href="{{ url_for('my') }}" class="card" style="text-decoration: none; color: inherit; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">💾</div>
+                <h3 style="color: var(--primary-color);">我的收藏</h3>
+                <p style="color: var(--gray);">查看和管理您保存的旅游路线</p>
+            </a>
+        </div>
+    </section>
+</div>
+{% endblock %}
